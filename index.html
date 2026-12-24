@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hack Battle Team 2 (BT2) — Tải BT2 ESP &amp; BT2 AimBody v2.0.1</title>
-  <meta name="description" content="Trang tải chính thức Hack Battle Team 2 (Battle Teams 2): BT2 ESP và BT2 AimBody v2.0.1. Hỗ trợ test miễn phí 45 phút, bảng giá key 12h 25k, 1 ngày 40k, 30 ngày 179k qua Zalo 0338882641.">
+  <meta name="description" content="Trang tải chính thức Hack Battle Team 2 (Battle Teams 2): BT2 ESP và BT2 AimBody v2.0.1. Hỗ trợ test miễn phí 45 phút, bảng giá key 12h 25k, 1 ngày 40k, 30 ngày 179k.">
   <meta name="keywords" content="hack battle team 2, hack battle teams 2, bt2 esp, bt2 aimbody, tai hack battle team 2, hack bt2">
   <link rel="canonical" href="https://hack-battle-team-2.github.io/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312151b'/%3E%3Cpolygon points='13,5 22,5 19,27 10,27' fill='%23d62828'/%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hack Battle Team 2 (BT2) — BT2 ESP &amp; BT2 AimBody v2.0.1">
-  <meta property="og:description" content="Tải BT2ESPLauncher và BT2AimLauncher chính thức trên GitHub. Test miễn phí 45 phút qua Zalo 0338882641.">
+  <meta property="og:description" content="Tải BT2ESPLauncher và BT2AimLauncher chính thức trên GitHub. Hỗ trợ test miễn phí 45 phút.">
   <meta property="og:url" content="https://hack-battle-team-2.github.io/">
   <meta property="og:image" content="https://hack-battle-team-2.github.io/assets/bt2_banner.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -483,40 +483,6 @@
       font-size: 14px;
     }
 
-    .zalo-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 10px 14px;
-    }
-
-    .zalo-num {
-      font-family: "Chakra Petch", sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: #ffffff;
-      letter-spacing: 0.04em;
-    }
-
-    .btn-copy {
-      padding: 7px 14px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-copy:hover {
-      border-color: var(--success);
-    }
-
     /* Guide + Hotkeys */
     .guide-grid {
       display: grid;
@@ -733,7 +699,7 @@
               Tải xuống trên GitHub
             </a>
             <a class="btn btn-secondary" href="#bang-gia">
-              Test free 45 phút • Zalo 0338882641
+              Xem bảng giá &amp; Test 45 phút
             </a>
           </div>
           <div class="hero-meta">
@@ -853,16 +819,10 @@
           <aside class="trial-card">
             <div>
               <h3>Test hack free 45 phút</h3>
-              <p>Chưa cần mua ngay — nhắn Zalo (dép lào) bên dưới để nhận key test miễn phí 45 phút chạy thử trên máy bạn trước khi quyết định.</p>
+              <p>Hỗ trợ dùng thử miễn phí 45 phút trên máy trước khi mua gói 12h, 1 ngày hoặc 30 ngày. Xem hướng dẫn nhận key test và mua key trong tệp <strong>readme.txt</strong> trên kho tải GitHub.</p>
             </div>
-            <div>
-              <div class="zalo-row">
-                <span class="zalo-num" id="zalo-number">0338882641</span>
-                <button type="button" class="btn-copy" id="copy-zalo-btn">Sao chép số</button>
-              </div>
-            </div>
-            <a class="btn btn-primary" href="https://zalo.me/0338882641" target="_blank" rel="noopener">
-              Nhắn Zalo mua key / xin key test 45p
+            <a class="btn btn-primary" href="https://github.com/hack-battle-team-2/bt2" target="_blank" rel="noopener">
+              Mở kho GitHub xem readme.txt
             </a>
           </aside>
         </div>
@@ -948,26 +908,12 @@
       <div class="footer-links">
         <a href="https://github.com/hack-battle-team-2/bt2" target="_blank" rel="noopener">Kho tải GitHub</a>
         <a href="https://github.com/hack-battle-team-2" target="_blank" rel="noopener">Organization</a>
-        <a href="https://zalo.me/0338882641" target="_blank" rel="noopener">Zalo: 0338882641</a>
       </div>
     </div>
   </footer>
 
   <script>
     (function () {
-      var copyBtn = document.getElementById("copy-zalo-btn");
-      if (copyBtn) {
-        copyBtn.addEventListener("click", function () {
-          var num = "0338882641";
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(num).then(function () {
-              copyBtn.textContent = "Đã sao chép";
-              setTimeout(function () { copyBtn.textContent = "Sao chép số"; }, 1800);
-            });
-          }
-        });
-      }
-
       var tabButtons = document.querySelectorAll(".tab-btn");
       var tabAim = document.getElementById("tab-aim");
       var tabEsp = document.getElementById("tab-esp");
