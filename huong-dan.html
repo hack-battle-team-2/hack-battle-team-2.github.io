@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hướng dẫn cài đặt &amp; sửa lỗi Hack Battle Team 2 (BT2 ESP &amp; AimBody)</title>
+  <meta name="description" content="Hướng dẫn chi tiết cách tải, cài đặt, thêm loại trừ Windows Defender, chỉnh vòng FOV AimBody và sửa lỗi thường gặp khi dùng Hack Battle Team 2.">
+  <link rel="canonical" href="https://hack-battle-team-2.github.io/huong-dan.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312151b'/%3E%3Cpolygon points='13,5 22,5 19,27 10,27' fill='%23d62828'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Hack Battle Team 2",
+        "item": "https://hack-battle-team-2.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Hướng dẫn & Sửa lỗi",
+        "item": "https://hack-battle-team-2.github.io/huong-dan.html"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Hack Battle Team 2</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html#tai-xuong">Phiên bản</a>
+        <a href="index.html#bang-gia">Bảng giá</a>
+        <a href="huong-dan.html" class="active">Hướng dẫn</a>
+        <a href="cap-nhat.html">Cập nhật</a>
+        <a href="index.html#faq">Hỏi đáp</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/hack-battle-team-2/bt2" target="_blank" rel="noopener">Tải trên GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-compact">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Trang chủ</a>
+          <span>/</span>
+          <span>Hướng dẫn cài đặt &amp; sửa lỗi</span>
+        </div>
+        <h1>Hướng dẫn Hack Battle Team 2</h1>
+        <p class="hero-lead">
+          Tổng hợp chi tiết cách chuẩn bị môi trường Windows, chỉnh thông số BT2 AimBody theo súng trường/sniper và xử lý nhanh các lỗi hay gặp.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/hack-battle-team-2/bt2" target="_blank" rel="noopener">Mở kho tải GitHub</a>
+          <a class="btn btn-secondary" href="index.html">Quay lại trang chủ</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Yêu cầu &amp; Chuẩn bị trước khi chạy</h2>
+          <p>Làm đúng 3 bước chuẩn bị dưới đây để launcher tải và nạp ổn định ngay lần đầu.</p>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>1. Thêm thư mục vào Windows Security</h3>
+            <p>Tạo một thư mục trống (ví dụ <code>C:\BT2Tool</code>), vào <strong>Windows Security → Virus &amp; threat protection → Manage settings → Exclusions</strong> và thêm thư mục đó trước khi chép file <code>.exe</code> vào.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>2. Mở game Battle Teams 2 trước</h3>
+            <p>Khởi chạy game Battle Teams 2 bình thường (tiến trình <code>hallclient.exe</code> phải đang chạy ở sảnh hoặc trong trận) rồi mới bấm <strong>CHECK KEY</strong>.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>3. Quyền Administrator</h3>
+            <p>Launcher tự động yêu cầu quyền Administrator để nạp module vào tiến trình game. Nếu bấm hủy UAC, ứng dụng sẽ báo lỗi <code>OpenProcess failed (Run as Admin)</code>.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>4. Nhập Key &amp; Kiểm tra HSD</h3>
+            <p>Có thể tích <strong>SAVE KEY</strong> để lưu key cho lần mở sau. Sau khi check thành công, dòng <strong>HSD</strong> ở đáy cửa sổ hiển thị chính xác thời gian hết hạn theo giờ Việt Nam.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Cách chỉnh thông số BT2 AimBody</h2>
+          <p>Bảng điều khiển của BT2AimKeyLoader đồng bộ trực tiếp vào game mà không cần khởi động lại trận.</p>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Chơi Súng trường (Rifle / SMG)</h3>
+            <ul>
+              <li>Chọn phím giữ <strong>Chuột trái (LMB)</strong>.</li>
+              <li>Vòng FOV: <code>100 – 130 px</code>, Độ mạnh: <code>55% – 75%</code>.</li>
+              <li>Độ trễ kéo lên đầu: <code>0.10s – 0.15s</code> để viên đầu vào thân rồi tự kéo lên đầu tự nhiên.</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <h3>Chơi Sniper / Shotgun</h3>
+            <ul>
+              <li>Chọn phím giữ <strong>Chuột phải (RMB)</strong> hoặc <strong>Tự động trong FOV</strong>.</li>
+              <li>Bấm nhanh nút preset <strong>MAX Sniper</strong> (FOV <code>180 px</code>, độ mạnh <code>100%</code>, delay <code>0.00s</code>).</li>
+              <li>Có thể tăng thanh <strong>Hệ số lực kéo</strong> lên <code>1.2x – 1.8x</code> tùy độ nhạy chuột trong game.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Xử lý lỗi thường gặp</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Báo "Game is not running !"</summary>
+            <div class="faq-answer">
+              <p>Game Battle Teams 2 chưa mở hoặc chưa vào tới giao diện sảnh. Hãy mở game trước, chờ vào sảnh rồi bấm lại <strong>CHECK KEY</strong>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Báo "WRONG HWID !"</summary>
+            <div class="faq-answer">
+              <p>Key đã được kích hoạt trên một máy khác trước đó. Nếu bạn mới cài lại Windows hoặc đổi máy (với gói hỗ trợ đổi HWID), hãy liên hệ người bán theo thông tin trong <code>readme.txt</code> để được reset HWID.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Vào trận mới bị mất khung ESP hoặc vòng tròn FOV</summary>
+            <div class="faq-answer">
+              <p>Nhấn phím <kbd>8</kbd> trong game hoặc bấm nút <strong>Reload [8]</strong> trên cửa sổ điều khiển để khởi tạo lại thành phần hiển thị trên camera mới.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Báo "OLD VERSION ! UPDATE REQUIRED !"</summary>
+            <div class="faq-answer">
+              <p>Bạn đang mở trực tiếp file cũ trong thư mục <code>data\</code>. Hãy tắt đi và chạy lại file <code>BT2ESPLauncher.exe</code> hoặc <code>BT2AimLauncher.exe</code> ngoài thư mục chính để launcher tự tải bản mới nhất.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Hack Battle Team 2 (BT2) — Phiên bản v2.0.1</span>
+      <div class="footer-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="cap-nhat.html">Nhật ký cập nhật</a>
+        <a href="https://github.com/hack-battle-team-2/bt2" target="_blank" rel="noopener">Kho tải GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
