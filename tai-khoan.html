@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài khoản, Nạp tiền &amp; Mua Key — Hack Battle Team 2</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312151b'/%3E%3Cpolygon points='13,5 22,5 19,27 10,27' fill='%23d62828'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Hack Battle Team 2</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html#tai-xuong">Phiên bản</a>
+        <a href="index.html#bang-gia">Bảng giá</a>
+        <a href="huong-dan.html">Hướng dẫn</a>
+        <a href="cap-nhat.html">Cập nhật</a>
+      </nav>
+      <div class="nav-user-group" id="nav-user-area">
+        <a class="nav-cta" href="tai-khoan.html">Đăng nhập / Đăng ký</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shop-shell">
+    <div class="container">
+      <!-- Auth View (when logged out) -->
+      <section id="auth-view" class="auth-wrap">
+        <div class="tab-bar" role="tablist" aria-label="Đăng nhập hoặc tạo tài khoản">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-auth-tab="login">Đăng nhập</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-auth-tab="register">Tạo tài khoản mới</button>
+        </div>
+
+        <div class="auth-body">
+          <div id="auth-msg" class="alert hidden" style="margin-bottom: 14px;"></div>
+
+          <form id="login-form" class="form-grid" role="tabpanel">
+            <p class="auth-intro">Đăng nhập để xem số dư ví, mã VietQR nạp tiền tự động và mua key.</p>
+            <div class="field">
+              <label for="login-user">Tên tài khoản</label>
+              <input id="login-user" type="text" placeholder="Ví dụ: nguyenvanan202" required autocomplete="username">
+            </div>
+            <div class="field">
+              <label for="login-pass">Mật khẩu</label>
+              <div class="pw-wrap">
+                <input id="login-pass" type="password" placeholder="Nhập mật khẩu" required autocomplete="current-password">
+                <button type="button" class="pw-toggle" data-pw-for="login-pass">Hiện</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Đăng nhập</button>
+            <div class="auth-switch">
+              Chưa có tài khoản? <button type="button" data-switch-auth="register">Tạo tài khoản mới</button>
+            </div>
+          </form>
+
+          <form id="register-form" class="form-grid hidden" role="tabpanel">
+            <p class="auth-intro">Tên tài khoản viết liền không dấu sẽ được dùng làm nội dung chuyển khoản tự động cộng tiền.</p>
+            <div class="field">
+              <label for="reg-user">Tên tài khoản (4–24 ký tự)</label>
+              <input id="reg-user" type="text" placeholder="Ví dụ: nguyenvanan202" required autocomplete="username" pattern="[A-Za-z0-9_]{4,24}">
+            </div>
+            <div class="field">
+              <label for="reg-pass">Mật khẩu</label>
+              <div class="pw-wrap">
+                <input id="reg-pass" type="password" placeholder="Tối thiểu 6 ký tự" required minlength="6" autocomplete="new-password">
+                <button type="button" class="pw-toggle" data-pw-for="reg-pass">Hiện</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="reg-pass2">Nhập lại mật khẩu</label>
+              <div class="pw-wrap">
+                <input id="reg-pass2" type="password" placeholder="Nhập lại mật khẩu" required minlength="6" autocomplete="new-password">
+                <button type="button" class="pw-toggle" data-pw-for="reg-pass2">Hiện</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="reg-captcha">Capcha</label>
+              <div class="captcha-row">
+                <div class="captcha-svg-box" id="reg-captcha-svg" aria-label="Ảnh Capcha"></div>
+                <button type="button" class="captcha-refresh" data-refresh-captcha="register">Đổi mã</button>
+                <input id="reg-captcha" class="captcha-input" type="text" maxlength="5" placeholder="Nhập 5 ký tự" required autocomplete="off">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Tạo tài khoản</button>
+            <div class="auth-switch">
+              Đã có tài khoản? <button type="button" data-switch-auth="login">Đăng nhập ngay</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Dashboard View (when logged in) -->
+      <section id="dash-view" class="hidden">
+        <div class="dash-header">
+          <div class="dash-user">
+            <h2>Xin chào, <span id="dash-username">...</span></h2>
+            <p>Cú pháp nạp tiền của bạn: <code id="dash-syntax">NAP ...</code></p>
+          </div>
+          <div class="dash-bal-wrap">
+            <div>
+              <div style="font-size: 12.5px; color: var(--muted);">Số dư ví hiện tại</div>
+              <div class="dash-bal-val" id="dash-balance">0đ</div>
+            </div>
+            <button type="button" class="btn btn-secondary" id="logout-btn" style="padding: 9px 16px; font-size: 13.5px;">Đăng xuất</button>
+          </div>
+        </div>
+
+        <div id="dash-alert" class="alert hidden" style="margin-bottom: 18px;"></div>
+
+        <div class="dash-grid">
+          <!-- Deposit Panel -->
+          <div class="panel-card">
+            <h3>Nạp tiền tự động 24/7 (Chuyển khoản / VietQR)</h3>
+
+            <div class="syntax-notice">
+              <div class="syntax-head">Cú pháp nạp tiền chỉ dùng 1 cú pháp duy nhất cho toàn bộ Game !</div>
+              <div>=&gt; Nội dung ghi: <span class="syntax-cmd" id="box-syntax">NAP ...</span></div>
+              <div style="margin-top: 4px;">** Lưu ý: <strong style="color:#ff8787;" id="box-user-note">...</strong> là tên tài khoản trên web</div>
+              <div>Ví dụ: <span class="syntax-cmd">NAP <span id="box-example">nguyenvanan202</span></span></div>
+            </div>
+
+            <div class="bank-grid">
+              <div class="qr-box">
+                <img id="vietqr-img" src="" alt="Mã VietQR nạp tiền 0338882641">
+                <div class="qr-caption">Quét VietQR tự điền nội dung</div>
+              </div>
+
+              <div>
+                <div class="bank-rows">
+                  <div class="bank-kv">
+                    <span>Ngân hàng</span>
+                    <strong>MB BANK</strong>
+                  </div>
+                  <div class="bank-kv">
+                    <span>Chủ tài khoản</span>
+                    <strong>TRUONG HOANG PHU</strong>
+                  </div>
+                  <div class="bank-kv">
+                    <span>Số tài khoản</span>
+                    <span>
+                      <strong>0338882641</strong>
+                      <button type="button" class="btn-mini" data-copy="0338882641">Copy</button>
+                    </span>
+                  </div>
+                  <div class="bank-kv">
+                    <span>Nội dung CK</span>
+                    <span>
+                      <strong id="copy-nap-val" style="color: #ff8787;">NAP ...</strong>
+                      <button type="button" class="btn-mini" id="copy-nap-btn">Copy</button>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="amount-chips">
+                  <button type="button" class="chip-btn active" data-qr-amt="25000">QR 25k</button>
+                  <button type="button" class="chip-btn" data-qr-amt="40000">QR 40k</button>
+                  <button type="button" class="chip-btn" data-qr-amt="179000">QR 179k</button>
+                  <button type="button" class="chip-btn" data-qr-amt="0">QR tự nhập tiền</button>
+                </div>
+
+                <div class="poll-status">
+                  <span class="version-dot" aria-hidden="true"></span>
+                  <span id="poll-label">Tự động kiểm tra giao dịch mới mỗi 3 giây...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buy Key Panel -->
+          <div class="panel-card">
+            <h3>Mua Key tự động (trừ ví &amp; nhận ngay)</h3>
+
+            <div class="field" style="margin-bottom: 14px;">
+              <label for="buy-product">Chọn phiên bản game</label>
+              <select id="buy-product">
+                <option value="bt2_aimbody">BT2 AimBody (BT2AimLauncher.exe)</option>
+                <option value="bt2_esp">BT2 ESP (BT2ESPLauncher.exe)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <div id="pkg-label" class="field-label">Chọn gói thời hạn</div>
+              <div class="pkg-grid" id="pkg-grid" role="group" aria-labelledby="pkg-label">
+                <button type="button" class="pkg-btn active" data-dur="12h">
+                  <strong>12 giờ — 25k</strong>
+                  <span id="stock-12h">Còn: --</span>
+                </button>
+                <button type="button" class="pkg-btn" data-dur="1d">
+                  <strong>1 ngày — 40k</strong>
+                  <span id="stock-1d">Còn: --</span>
+                </button>
+                <button type="button" class="pkg-btn" data-dur="30d">
+                  <strong>30 ngày — 179k</strong>
+                  <span id="stock-30d">Còn: --</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="buy-now-btn" style="width: 100%;">
+              Thanh toán &amp; Nhận Key ngay
+            </button>
+
+            <div id="dispensed-box" class="dispensed-box hidden">
+              <div style="font-size: 13px; color: var(--muted); margin-bottom: 4px;">Key vừa cấp thành công:</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                <span class="dispensed-key" id="dispensed-key">...</span>
+                <button type="button" class="btn-mini" id="copy-dispensed-btn">Copy Key</button>
+              </div>
+            </div>
+
+            <div class="trial-strip">
+              <div style="font-size: 13.5px; color: var(--muted);">
+                Cần dùng thử? <strong style="color: var(--text);">Key test 45 phút</strong> được Admin cấp trực tiếp để chống tạo nhiều nick spam.
+              </div>
+              <a class="btn btn-secondary" href="huong-dan.html" style="padding: 8px 14px; font-size: 13.5px;">
+                Xem hướng dẫn
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- History Tables -->
+        <div class="tables-grid">
+          <div class="panel-card">
+            <h3>Key đã mua / đã nhận</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Sản phẩm</th>
+                  <th>Gói</th>
+                  <th>Mã Key</th>
+                  <th>Sao chép</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody">
+                <tr><td colspan="4" style="color: var(--muted);">Chưa có đơn hàng nào.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel-card">
+            <h3>Lịch sử nạp tiền</h3>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mã GD</th>
+                  <th>Số tiền</th>
+                  <th>Nội dung</th>
+                  <th>Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="deposits-tbody">
+                <tr><td colspan="4" style="color: var(--muted);">Chưa có giao dịch nạp nào.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Hack Battle Team 2 (BT2) — Phiên bản v2.0.1</span>
+      <div class="footer-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="huong-dan.html">Hướng dẫn</a>
+        <a href="index.html#tai-xuong">Tải xuống</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/shop.js"></script>
+</body>
+</html>
