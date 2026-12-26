@@ -8,21 +8,39 @@
   var lastBalance = null;
   var pollTimer = null;
   var regCaptchaId = "";
+  var captchaSeq = 0;
 
-  function loadCaptcha() {
+  function loadCaptcha(attempt) {
     var svgBox = document.getElementById("reg-captcha-svg");
     var inp = document.getElementById("reg-captcha");
     if (!svgBox) return;
-    if (inp) inp.value = "";
-    api("/api/captcha").then(function (res) {
-      if (res.data && res.data.ok) {
+    attempt = attempt || 0;
+    if (attempt === 0 && inp) inp.value = "";
+    var seq = ++captchaSeq;
+    svgBox.style.cursor = "pointer";
+    svgBox.title = "Bấm để đổi mã Capcha";
+    svgBox.innerHTML = '<span style="font-size:12px;color:#98a3b3;">' +
+      (attempt === 0 ? "Đang tải mã..." : "Đang kết nối...") + "</span>";
+    api("/api/captcha", { timeoutMs: 12000 }).then(function (res) {
+      if (seq !== captchaSeq) return;
+      if (res.data && res.data.ok && res.data.svg) {
         regCaptchaId = res.data.captcha_id;
         svgBox.innerHTML = res.data.svg;
-      } else {
-        svgBox.innerHTML = '<span style="font-size:11px;color:#ffb8b8;">Đang tải...</span>';
+        return;
       }
+      if (res.status >= 500 && attempt < 4) {
+        setTimeout(function () { if (seq === captchaSeq) loadCaptcha(attempt + 1); }, 1500 + attempt * 1000);
+        return;
+      }
+      svgBox.innerHTML = '<span style="font-size:11.5px;color:#ffb8b8;">Bấm để tải lại</span>';
     }).catch(function () {
-      svgBox.innerHTML = '<span style="font-size:11px;color:#ffb8b8;">Thử lại</span>';
+      if (seq !== captchaSeq) return;
+      if (attempt < 4) {
+        svgBox.innerHTML = '<span style="font-size:12px;color:#98a3b3;">Đang khởi động...</span>';
+        setTimeout(function () { if (seq === captchaSeq) loadCaptcha(attempt + 1); }, 1500 + attempt * 1000);
+        return;
+      }
+      svgBox.innerHTML = '<span style="font-size:11.5px;color:#ffb8b8;">Bấm để tải lại</span>';
     });
   }
 
@@ -49,12 +67,23 @@
     if (opts.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
     opts.headers = headers;
     var url = (path.indexOf("http") === 0) ? path : (API_BASE + path);
+    var timeoutMs = opts.timeoutMs || 35000;
+    var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timerId = null;
+    if (controller) {
+      opts.signal = controller.signal;
+      timerId = setTimeout(function () { controller.abort(); }, timeoutMs);
+    }
     return fetch(url, opts).then(function (r) {
+      if (timerId) clearTimeout(timerId);
       return r.text().then(function (txt) {
         var data = {};
         try { data = JSON.parse(txt); } catch (e) { data = { ok: false, error: txt || "Lỗi máy chủ." }; }
         return { status: r.status, data: data };
       });
+    }, function (err) {
+      if (timerId) clearTimeout(timerId);
+      throw err;
     });
   }
 
@@ -211,6 +240,7 @@
           currentUser = null;
           lastBalance = null;
           updateNavUserArea();
+          if (document.getElementById("auth-view")) loadCaptcha(0);
         }
         return;
       }
@@ -272,9 +302,15 @@
     });
     document.querySelectorAll("[data-refresh-captcha]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        loadCaptcha();
+        loadCaptcha(0);
       });
     });
+    var capBox = document.getElementById("reg-captcha-svg");
+    if (capBox) {
+      capBox.addEventListener("click", function () {
+        loadCaptcha(0);
+      });
+    }
 
     document.querySelectorAll("[data-pw-for]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -481,8 +517,10 @@
     setupSmoothAnchors();
     bindEvents();
     refreshMe();
-    if (document.getElementById("auth-view") && !getToken()) {
-      loadCaptcha();
+    if (document.getElementById("auth-view")) {
+      if (!getToken()) loadCaptcha(0);
+    } else {
+      api("/api/health", { timeoutMs: 12000 }).catch(function () {});
     }
     if (document.getElementById("dash-view")) {
       refreshStock();
